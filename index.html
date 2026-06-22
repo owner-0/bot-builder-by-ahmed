@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>اداة احمد حامد | بناء بوتات تليجرام</title>
+    <style>
+        :root{--bg:#0a0a1a;--s:#12122a;--s2:#1a1a35;--p:#6c5ce7;--a:#48dbfb;--g:#00b894;--w:#feca57;--t:#e0e0e0;--t2:#a0a0b0;--b:#2a2a45}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--t);padding:20px;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+        .c{max-width:1100px;margin:0 auto}
+        h1{text-align:center;font-size:2em;background:linear-gradient(45deg,#ff6b6b,#feca57,#48dbfb,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:15px 0}
+        .g{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+        @media(max-width:768px){.g{grid-template-columns:1fr}}
+        .card{background:var(--s);border-radius:16px;padding:20px;border:1px solid var(--b);margin-bottom:20px}
+        .card h3{color:var(--a);margin-bottom:12px}
+        input[type=text]{width:100%;padding:10px 14px;border-radius:8px;border:1px solid var(--b);background:var(--s2);color:#fff;margin-bottom:10px}
+        input:focus{outline:none;border-color:var(--a)}
+        .fc{max-height:400px;overflow-y:auto}
+        .ch{background:var(--s2);padding:10px 15px;border-radius:10px;cursor:pointer;font-weight:bold;color:var(--w);margin-bottom:5px;user-select:none}
+        .fo{display:flex;align-items:center;padding:7px 15px;gap:10px;cursor:pointer;border-radius:8px}
+        .fo:hover{background:rgba(72,219,251,.08)}
+        .fo input[type=checkbox]{width:18px;height:18px;accent-color:var(--g);cursor:pointer}
+        .fo label{cursor:pointer;flex:1;font-size:.9em}
+        .btn{padding:12px 20px;border-radius:10px;cursor:pointer;font-weight:bold;border:none;width:100%;margin-bottom:8px;font-size:1em;transition:all 0.3s}
+        .btn-p{background:var(--p);color:#fff}.btn-g{background:var(--g);color:#fff}.btn-w{background:var(--w);color:#1a1a2e}.btn-r{background:#ff6b6b;color:#fff}
+        .btn:hover{filter:brightness(1.2);transform:translateY(-2px)}
+        .pre{width:100%;min-height:300px;background:#000;border-radius:10px;padding:15px;font-family:Consolas,monospace;font-size:.75em;color:#00cec9;max-height:400px;overflow-y:auto;white-space:pre-wrap;border:1px solid var(--b);direction:ltr;text-align:left}
+        .badge{background:var(--a);color:#1a1a2e;padding:4px 12px;border-radius:15px;font-weight:bold}
+        .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:12px 30px;border-radius:30px;font-weight:bold;z-index:10000;display:none}
+        .footer-credit{text-align:center;margin-top:20px;color:var(--t2);font-size:.85em}
+        .footer-credit a{color:var(--a);text-decoration:none}
+    </style>
+</head>
+<body>
+<div class="c">
+<h1>🛠️ اداة احمد حامد - بناء بوتات تليجرام</h1>
+<p style="text-align:center;color:var(--t2);margin-bottom:20px">⚡ بناء بوتات تليجرام احترافية بدون خبرة وبنقرة واحدة</p>
+
+<div class="g">
+<div>
+<div class="card">
+<h3>🔍 اختر الميزات</h3>
+<input type="text" id="searchBox" placeholder="🔍 بحث سريع عن ميزة..." onkeyup="filterF()">
+<div style="margin-bottom:10px;display:flex;gap:8px">
+<button class="btn btn-g" style="flex:1" onclick="selAll()">✅ إضافة الكل</button>
+<button class="btn btn-r" style="flex:1" onclick="deselAll()">❌ إلغاء الكل</button>
+</div>
+<div class="fc" id="fc"></div>
+</div>
+</div>
+<div>
+<div class="card">
+<h3>🔧 إعدادات البوت</h3>
+<label style="color:var(--t2)">🤖 توكن البوت *</label>
+<input type="text" id="token" placeholder="ضع توكن البوت هنا">
+<label style="color:var(--t2)">👑 آيدي المطور</label>
+<input type="text" id="owner" placeholder="مثال: 992002128">
+<label style="color:var(--t2)">📁 اسم ملف البيانات</label>
+<input type="text" id="dfile" value="AHMED_HAMED_data.json">
+<label style="color:var(--t2)">📢 قناة المطور</label>
+<input type="text" id="devch" value="@mr_kiyan">
+</div>
+<div class="card">
+<h3>📊 ملخص البوت</h3>
+<p style="color:var(--t2)">الميزات المضافة: <span class="badge" id="cnt">0</span></p>
+<p style="color:var(--t2);margin-top:8px">🛡️ حماية: <span id="cntPro" style="color:#ff6b6b">0</span> | 👑 إدارة: <span id="cntAdm" style="color:#feca57">0</span> | 💬 تفاعل: <span id="cntSoc" style="color:#48dbfb">0</span> | 📊 إحصائيات: <span id="cntSta" style="color:#a855f7">0</span> | 🎮 أدوات: <span id="cntFun" style="color:#00b894">0</span></p>
+</div>
+</div>
+</div>
+
+<div class="card"><h3>👀 معاينة الكود</h3><div class="pre" id="pre">🔍 اختر الميزات المطلوبة من الأعلى وسيظهر الكود هنا...</div></div>
+<button class="btn btn-p" style="font-size:1.2em;padding:15px" onclick="download()">💾 تحميل bot_AHMED_HAMED.py</button>
+<p class="footer-credit">👑 تم التطوير بواسطة <a href="https://t.me/mr_kiyan">أحمد حامد</a> | © جميع الحقوق محفوظة</p>
+</div>
+<div class="toast" id="toast">✅ تم بنجاح!</div>
+
+<script>
+// ==========================================
+// 📚 قاعدة بيانات جميع الميزات (30+ ميزة)
+// ==========================================
+const F={
+    // 🛡️ الحماية
+    anti_spam:{n:"منع السبام",c:"pro",fn:"async def spam_toggle(u,c):\n    await toggle(u,c,'anti_spam','منع السبام')",h:'CommandHandler("spam",spam_toggle)',fl:'    if config.get("anti_spam") and user_id:\n        ts=user_msg_timestamps[chat_id][user_id]\n        ts.append(now)\n        user_msg_timestamps[chat_id][user_id]=[t for t in ts if(now-t).total_seconds()<=5]\n        if len(user_msg_timestamps[chat_id][user_id])>5:\n            try:await update.message.delete()\n            except:pass\n            return'},
+    anti_links:{n:"منع الروابط",c:"pro",fn:"async def links_toggle(u,c):\n    await toggle(u,c,'anti_links','منع الروابط')",h:'CommandHandler("links",links_toggle)',fl:'    if config.get("anti_links") and text:\n        if re.search(r"(https?://\\S+|www\\.\\S+|t\\.me/\\S+)",text,re.IGNORECASE):\n            try:await update.message.delete()\n            except:pass\n            return'},
+    anti_duplicate:{n:"منع تكرار النصوص",c:"pro",fn:"async def duplicat_toggle(u,c):\n    await toggle(u,c,'anti_duplicate','منع التكرار')",h:'CommandHandler("duplicat",duplicat_toggle)',fl:'    if config.get("anti_duplicate") and text and user_id:\n        ld=user_last_msg[chat_id][user_id]\n        if ld["text"]==text:ld["count"]+=1\n        else:ld["text"]=text;ld["count"]=1\n        if ld["count"]>=3:\n            try:await update.message.delete()\n            except:pass\n            return'},
+    anti_forward:{n:"منع التحويلات",c:"pro",fn:"async def forward_toggle(u,c):\n    await toggle(u,c,'anti_forward','منع التحويلات')",h:'CommandHandler("forward",forward_toggle)',fl:'    if config.get("anti_forward") and(getattr(update.message,"forward_date",None)or getattr(update.message,"forward_from_chat",None)):\n        try:await update.message.delete()\n        except:pass\n        return'},
+    anti_media:{n:"منع الوسائط",c:"pro",fn:"async def nomedia_toggle(u,c):\n    await toggle(u,c,'anti_media','منع الوسائط')",h:'CommandHandler("nomedia",nomedia_toggle)',fl:'    if config.get("anti_media") and(update.message.photo or update.message.video or update.message.voice or update.message.document):\n        try:await update.message.delete()\n        except:pass\n        return'},
+    anti_stickers:{n:"منع الملصقات",c:"pro",fn:"async def stickers_toggle(u,c):\n    await toggle(u,c,'anti_stickers','منع الملصقات')",h:'CommandHandler("stickers",stickers_toggle)',fl:'    if config.get("anti_stickers") and update.message.sticker:\n        try:await update.message.delete()\n        except:pass\n        return'},
+    anti_gif:{n:"منع الصور المتحركة GIF",c:"pro",fn:"async def gif_toggle(u,c):\n    await toggle(u,c,'anti_gif','منع GIF')",h:'CommandHandler("gif",gif_toggle)',fl:'    if config.get("anti_gif") and update.message.animation:\n        try:await update.message.delete()\n        except:pass\n        return'},
+    anti_bots:{n:"منع البوتات الأخرى",c:"pro",fn:"async def antibots_toggle(u,c):\n    await toggle(u,c,'anti_bots','منع البوتات')",h:'CommandHandler("antibots",antibots_toggle)',fl:'    if config.get("anti_bots") and update.effective_user.is_bot:\n        try:await update.message.delete()\n        except:pass\n        return'},
+    banned_words:{n:"الكلمات المحظورة",c:"pro",fn:"async def add_banned(u,c):\n    if not await is_admin(u,c):return\n    if not c.args:await u.message.reply_text('❌ حدد الكلمة');return\n    w=' '.join(c.args).lower()\n    cfg=get_group_data(str(u.effective_chat.id))\n    if 'banned_words' not in cfg:cfg['banned_words']=[]\n    cfg['banned_words'].append(w)\n    update_group_data(str(u.effective_chat.id),cfg)\n    await u.message.reply_text(f'🚷 تمت إضافة: {w}')\n\nasync def del_banned(u,c):\n    if not await is_admin(u,c):return\n    if not c.args:return\n    w=' '.join(c.args).lower()\n    cfg=get_group_data(str(u.effective_chat.id))\n    if w in cfg.get('banned_words',[]):cfg['banned_words'].remove(w)\n    update_group_data(str(u.effective_chat.id),cfg)\n    await u.message.reply_text(f'✅ تم حذف: {w}')\n\nasync def list_banned(u,c):\n    cfg=get_group_data(str(u.effective_chat.id))\n    words=cfg.get('banned_words',[])\n    txt='🚷 الكلمات المحظورة:\\\\n'+'\\\\n'.join(f'• {x}' for x in words) if words else 'لا توجد كلمات محظورة'\n    await u.message.reply_text(txt)",h:'H1:CommandHandler("add_word",add_banned) H2:CommandHandler("del_word",del_banned) H3:CommandHandler("words",list_banned)',fl:'    if config.get("banned_words") and text:\n        for w in config["banned_words"]:\n            if w in text.lower():\n                try:await update.message.delete()\n                except:pass\n                return'},
+    
+    // 👑 الإدارة
+    warn:{n:"نظام التحذيرات",c:"admin",fn:"async def warn_user(u,c):\n    if not await is_admin(u,c):return\n    if not u.message.reply_to_message:return\n    t=u.message.reply_to_message.from_user\n    cfg=get_group_data(str(u.effective_chat.id))\n    uid=str(t.id)\n    cfg['warnings'][uid]=cfg['warnings'].get(uid,0)+1\n    update_group_data(str(u.effective_chat.id),cfg)\n    await u.message.reply_text(f'⚠️ {t.full_name} | {cfg[\"warnings\"][uid]}/4 تحذيرات')",h:'CommandHandler("warn",warn_user)'},
+    unwarn:{n:"رفع التحذيرات",c:"admin",fn:"async def unwarn_user(u,c):\n    if not await is_admin(u,c):return\n    if not u.message.reply_to_message:return\n    t=u.message.reply_to_message.from_user\n    cfg=get_group_data(str(u.effective_chat.id))\n    cfg['warnings'][str(t.id)]=0\n    update_group_data(str(u.effective_chat.id),cfg)\n    await u.message.reply_text(f'✅ تم تصفير تحذيرات {t.full_name}')",h:'CommandHandler("unwarn",unwarn_user)'},
+    mute:{n:"كتم الأعضاء",c:"admin",fn:"async def mute_user(u,c):\n    if not await is_admin(u,c):return\n    if not u.message.reply_to_message:return\n    t=u.message.reply_to_message.from_user\n    m=int(c.args[0])if c.args and c.args[0].isdigit()else 15\n    await c.bot.restrict_chat_member(u.effective_chat.id,t.id,ChatPermissions(can_send_messages=False),until_date=datetime.now()+timedelta(minutes=m))\n    await u.message.reply_text(f'🔇 {t.full_name} | {m} دقيقة')",h:'CommandHandler("mute",mute_user)'},
+    unmute:{n:"فك الكتم",c:"admin",fn:"async def unmute_user(u,c):\n    if not await is_admin(u,c):return\n    if not u.message.reply_to_message:return\n    t=u.message.reply_to_message.from_user\n    await c.bot.restrict_chat_member(u.effective_chat.id,t.id,ChatPermissions(can_send_messages=True,can_send_media_messages=True,can_send_other_messages=True,can_add_web_page_previews=True))\n    await u.message.reply_text(f'🔊 تم فك كتم {t.full_name}')",h:'CommandHandler("unmute",unmute_user)'},
+    kick:{n:"طرد الأعضاء",c:"admin",fn:"async def kick_user(u,c):\n    if not await is_admin(u,c):return\n    if not u.message.reply_to_message:return\n    t=u.message.reply_to_message.from_user\n    await c.bot.ban_chat_member(u.effective_chat.id,t.id)\n    await c.bot.unban_chat_member(u.effective_chat.id,t.id)\n    await u.message.reply_text(f'👢 تم طرد {t.full_name}')",h:'CommandHandler("kick",kick_user)'},
+    ban:{n:"حظر الأعضاء",c:"admin",fn:"async def ban_user(u,c):\n    if not await is_admin(u,c):return\n    if not u.message.reply_to_message:return\n    t=u.message.reply_to_message.from_user\n    await c.bot.ban_chat_member(u.effective_chat.id,t.id)\n    await u.message.reply_text(f'🚷 تم حظر {t.full_name}')",h:'CommandHandler("ban",ban_user)'},
+    unban:{n:"فك الحظر",c:"admin",fn:"async def unban_user(u,c):\n    if not await is_admin(u,c):return\n    if not c.args or not c.args[0].isdigit():return\n    await c.bot.unban_chat_member(u.effective_chat.id,int(c.args[0]))\n    await u.message.reply_text('✅ تم فك الحظر')",h:'CommandHandler("unban",unban_user)'},
+    purge:{n:"تنظيف الرسائل",c:"admin",fn:"async def purge(u,c):\n    if not await is_admin(u,c):return\n    if not u.message.reply_to_message:return\n    s,e=u.message.reply_to_message.message_id,u.message.message_id\n    d=0\n    for i in range(s,e+1):\n        try:await c.bot.delete_message(u.effective_chat.id,i);d+=1\n        except:pass\n    await u.message.reply_text(f'🧹 تم حذف {d} رسالة')",h:'CommandHandler("purge",purge)'},
+    pin:{n:"تثبيت الرسائل",c:"admin",fn:"async def pin_msg(u,c):\n    if not await is_admin(u,c):return\n    if not u.message.reply_to_message:return\n    await c.bot.pin_chat_message(u.effective_chat.id,u.message.reply_to_message.message_id)\n    await u.message.reply_text('📌 تم التثبيت')",h:'CommandHandler("pin",pin_msg)'},
+    unpin:{n:"فك التثبيت",c:"admin",fn:"async def unpin_msg(u,c):\n    if not await is_admin(u,c):return\n    await c.bot.unpin_chat_message(u.effective_chat.id)\n    await u.message.reply_text('📌 تم فك التثبيت')",h:'CommandHandler("unpin",unpin_msg)'},
+    lock_chat:{n:"قفل الشات",c:"admin",fn:"async def lock_chat(u,c):\n    if not await is_admin(u,c):return\n    await c.bot.set_chat_permissions(u.effective_chat.id,ChatPermissions(can_send_messages=False))\n    await u.message.reply_text('🔒 تم قفل الشات')",h:'CommandHandler("lock",lock_chat)'},
+    unlock_chat:{n:"فتح الشات",c:"admin",fn:"async def unlock_chat(u,c):\n    if not await is_admin(u,c):return\n    await c.bot.set_chat_permissions(u.effective_chat.id,ChatPermissions(can_send_messages=True,can_send_media_messages=True,can_send_other_messages=True,can_add_web_page_previews=True))\n    await u.message.reply_text('🔓 تم فتح الشات')",h:'CommandHandler("unlock",unlock_chat)'},
+    admin_list:{n:"قائمة المشرفين",c:"admin",fn:"async def admin_list(u,c):\n    admins=await c.bot.get_chat_administrators(u.effective_chat.id)\n    txt='👑 المشرفين:\\\\n\\\\n'\n    for a in admins:txt+=f'• {a.user.full_name} | {a.user.id}\\\\n'\n    await u.message.reply_text(txt)",h:'CommandHandler("admins",admin_list)'},
+    slow_mode:{n:"الوضع البطيء",c:"admin",fn:"async def slowmode(u,c):\n    if not await is_admin(u,c):return\n    s=int(c.args[0])if c.args and c.args[0].isdigit()else 0\n    await c.bot.set_chat_permissions(u.effective_chat.id,ChatPermissions(can_send_messages=True),slow_mode_delay=s)\n    await u.message.reply_text(f'🐢 الوضع البطيء: {s} ثانية')",h:'CommandHandler("slowmode",slowmode)'},
+    
+    // 💬 التفاعل
+    welcome:{n:"الترحيب بالأعضاء",c:"social",fn:"async def on_join(u,c):\n    cfg=get_group_data(str(u.effective_chat.id))\n    for m in u.message.new_chat_members:\n        if m.id==c.bot.id:continue\n        if not cfg.get('welcome_enabled',True):return\n        txt=cfg.get('welcome_text','👋 أهلاً {user} في {group}').replace('{user}',f'<a href=\"tg://user?id={m.id}\">{m.full_name}</a>').replace('{group}',u.effective_chat.title)\n        await u.message.reply_text(txt,parse_mode=ParseMode.HTML)",h:'MessageHandler(filters.StatusUpdate.NEW_CHAT_MEMBERS,on_join)'},
+    goodbye:{n:"وداع المغادرين",c:"social",fn:"async def on_leave(u,c):\n    cfg=get_group_data(str(u.effective_chat.id))\n    m=u.message.left_chat_member\n    if not m or m.id==c.bot.id:return\n    if not cfg.get('welcome_enabled',True):return\n    txt=cfg.get('goodbye_text','👋 وداعاً {user}').replace('{user}',f'<a href=\"tg://user?id={m.id}\">{m.full_name}</a>').replace('{group}',u.effective_chat.title)\n    await u.message.reply_text(txt,parse_mode=ParseMode.HTML)",h:'MessageHandler(filters.StatusUpdate.LEFT_CHAT_MEMBER,on_leave)'},
+    welcome_toggle:{n:"تفعيل/تعطيل الترحيب",c:"social",fn:"async def welcome_toggle(u,c):\n    if not await is_admin(u,c):return\n    cfg=get_group_data(str(u.effective_chat.id))\n    cfg['welcome_enabled']=not cfg.get('welcome_enabled',True)\n    update_group_data(str(u.effective_chat.id),cfg)\n    await u.message.reply_text(f\"📢 الترحيب: {'✅ مفعل' if cfg['welcome_enabled'] else '❌ معطل'}\")",h:'CommandHandler("welcome",welcome_toggle)'},
+    auto_reply:{n:"الرد التلقائي",c:"social",fn:"async def autoreply_cfg(u,c):\n    if not await is_admin(u,c):return\n    if len(c.args)<2:await u.message.reply_text('❌ /autoreply [دقائق] [النص]');return\n    cfg=get_group_data(str(u.effective_chat.id))\n    cfg['auto_reply_cooldown']=int(c.args[0])\n    cfg['auto_reply_text']=' '.join(c.args[1:])\n    update_group_data(str(u.effective_chat.id),cfg)\n    await u.message.reply_text('✅ تم تحديث الرد التلقائي')",h:'CommandHandler("autoreply",autoreply_cfg)',fl:'    if user_id and not update.effective_user.is_bot:\n        hist=config.get("auto_reply_history",{})\n        uid=str(user_id)\n        sh=False\n        if uid not in hist:sh=True\n        else:\n            last=datetime.strptime(hist[uid],"%Y-%m-%d %H:%M:%S")\n            if now>=last+timedelta(minutes=config.get("auto_reply_cooldown",60)):sh=True\n        if sh:\n            hist[uid]=now.strftime("%Y-%m-%d %H:%M:%S")\n            config["auto_reply_history"]=hist\n            update_group_data(str(update.effective_chat.id),config)\n            await update.message.reply_text(config.get("auto_reply_text","💬 تم استلام رسالتك"),parse_mode=ParseMode.HTML)'},
+    rules:{n:"عرض القوانين",c:"social",fn:"async def show_rules(u,c):\n    cfg=get_group_data(str(u.effective_chat.id))\n    await u.message.reply_text(f\"📜 {cfg.get('rules','لا توجد قوانين')}\",parse_mode=ParseMode.HTML)",h:'CommandHandler("rules",show_rules)'},
+    set_rules:{n:"تعيين القوانين",c:"social",fn:"async def set_rules(u,c):\n    if not await is_admin(u,c):return\n    if not u.message.reply_to_message or not u.message.reply_to_message.text:return\n    cfg=get_group_data(str(u.effective_chat.id))\n    cfg['rules']=u.message.reply_to_message.text\n    update_group_data(str(u.effective_chat.id),cfg)\n    await u.message.reply_text('✅ تم تحديث القوانين')",h:'CommandHandler("setrules",set_rules)'},
+    custom_replies:{n:"الردود المخصصة",c:"social",fn:"async def add_reply(u,c):\n    if not await is_admin(u,c):return\n    if not c.args or not u.message.reply_to_message:return\n    cfg=get_group_data(str(u.effective_chat.id))\n    cfg['custom_replies'][' '.join(c.args).lower()]=u.message.reply_to_message.text\n    update_group_data(str(u.effective_chat.id),cfg)\n    await u.message.reply_text('✅ تم حفظ الرد')\n\nasync def list_replies(u,c):\n    cfg=get_group_data(str(u.effective_chat.id))\n    reps=cfg.get('custom_replies',{})\n    txt='💬 الردود المخصصة:\\\\n'+'\\\\n'.join(f'• {k}' for k in reps) if reps else 'لا توجد ردود'\n    await u.message.reply_text(txt)",h:'H1:CommandHandler("add_reply",add_reply) H2:CommandHandler("replies",list_replies)',fl:'    if text:\n        kw=text.strip().lower()\n        if kw in config.get("custom_replies",{}):\n            await update.message.reply_text(config["custom_replies"][kw],parse_mode=ParseMode.HTML)\n            return'},
+    
+    // 📊 الإحصائيات
+    top:{n:"الأكثر تفاعلاً",c:"stats",fn:"async def top_members(u,c):\n    cfg=get_group_data(str(u.effective_chat.id))\n    st=cfg.get('members_stats',{})\n    if not st:await u.message.reply_text('📊 لا توجد بيانات');return\n    srt=sorted(st.items(),key=lambda x:x[1]['messages_count'],reverse=True)[:10]\n    txt='🏆 الأكثر تفاعلاً:\\\\n\\\\n'\n    for i,(uid,d)in enumerate(srt,1):txt+=f'{i}. {d[\"name\"]} | 💬 {d[\"messages_count\"]}\\\\n'\n    await u.message.reply_text(txt)",h:'CommandHandler("top",top_members)'},
+    inactive:{n:"الأعضاء غير النشطين",c:"stats",fn:"async def inactive(u,c):\n    if not await is_admin(u,c):return\n    cfg=get_group_data(str(u.effective_chat.id))\n    st=cfg.get('members_stats',{})\n    inv=[(uid,d['name'])for uid,d in st.items()if d['messages_count']==0]\n    if not inv:await u.message.reply_text('✅ الكل متفاعل!');return\n    txt=f'🧹 غير نشطين ({len(inv)}):\\\\n\\\\n'\n    for uid,n in inv[:20]:txt+=f'• {n} | {uid}\\\\n'\n    await u.message.reply_text(txt)",h:'CommandHandler("inactive",inactive)'},
+    kick_inactive:{n:"طرد غير النشطين",c:"stats",fn:"async def kick_inactive(u,c):\n    if not await is_admin(u,c):return\n    cfg=get_group_data(str(u.effective_chat.id))\n    st=cfg.get('members_stats',{})\n    k=0\n    for uid,d in st.items():\n        if d['messages_count']==0:\n            try:await c.bot.ban_chat_member(u.effective_chat.id,int(uid));await c.bot.unban_chat_member(u.effective_chat.id,int(uid));k+=1\n            except:pass\n    await u.message.reply_text(f'🧹 تم طرد {k} عضو غير نشط')",h:'CommandHandler("kickinactive",kick_inactive)'},
+    broadcast:{n:"إذاعة للمجموعات",c:"stats",fn:"async def broadcast(u,c):\n    if u.effective_user.id!=OWNER_ID:await u.message.reply_text('🔐 للمطور فقط!');return\n    if not c.args and not u.message.reply_to_message:return\n    data=load_data();s=0\n    for cid in data:\n        try:\n            if u.message.reply_to_message:await u.message.reply_to_message.forward(int(cid))\n            else:await c.bot.send_message(int(cid),' '.join(c.args))\n            s+=1\n        except:pass\n    await u.message.reply_text(f'✅ تم الإرسال لـ {s} مجموعة')",h:'CommandHandler("broadcast",broadcast)'},
+    my_info:{n:"أمر /my معلومات العضو",c:"stats",fn:"async def my_info(u,c):\n    uu=u.effective_user\n    txt=f'👤 {uu.full_name}\\\\n🆔 {uu.id}\\\\n🏷 @{uu.username or \"---\"}\\\\n\\\\n👑 {DEV_CHANNEL}'\n    await u.message.reply_text(txt)",h:'CommandHandler("my",my_info)'},
+    report:{n:"الإبلاغ عن المخالفين",c:"stats",fn:"async def report(u,c):\n    if not u.message.reply_to_message:return\n    t=u.message.reply_to_message.from_user\n    await u.message.reply_text(f'⚠️ بلاغ!\\\\nالمبلغ: {u.effective_user.full_name}\\\\nالمخالف: {t.full_name}')",h:'CommandHandler("report",report)'},
+    group_info:{n:"معلومات المجموعة",c:"stats",fn:"async def group_info(u,c):\n    chat=u.effective_chat\n    cnt=await c.bot.get_chat_member_count(chat.id)\n    await u.message.reply_text(f'📊 {chat.title}\\\\n🆔 {chat.id}\\\\n👥 {cnt} عضو')",h:'CommandHandler("group",group_info)'},
+    
+    // 🎮 أدوات
+    reminder:{n:"تذكير مؤقت",c:"fun",fn:"async def remind(u,c):\n    if len(c.args)<2:return\n    m=int(c.args[0])\n    t=' '.join(c.args[1:])\n    c.job_queue.run_once(lambda ctx:ctx.bot.send_message(ctx.job.chat_id,f'⏰ {t}'),when=m*60,chat_id=u.effective_chat.id)\n    await u.message.reply_text(f'⏰ تذكير بعد {m} دقيقة')",h:'CommandHandler("remind",remind)'},
+    settings:{n:"لوحة الإعدادات",c:"fun",fn:"async def settings(u,c):\n    if not await is_admin(u,c):return\n    cfg=get_group_data(str(u.effective_chat.id))\n    st=lambda v:'✅'if v else'❌'\n    txt='⚙️ الإعدادات:\\\\n\\\\n'\n    for k,n in[('anti_spam','السبام'),('anti_links','الروابط'),('anti_duplicate','التكرار'),('anti_forward','التحويل'),('anti_media','الوسائط'),('anti_stickers','الملصقات'),('anti_gif','GIF'),('anti_bots','البوتات')]:txt+=f'• {n}: {st(cfg.get(k,True))}\\\\n'\n    await u.message.reply_text(txt)",h:'CommandHandler("settings",settings)'},
+    mk:{n:"قائمة الأوامر /mk",c:"fun",fn:"async def mk(u,c):\n    await u.message.reply_text(f'👑 قائمة الأوامر\\\\n\\\\n🛡️ /spam /links /duplicat /forward /nomedia /stickers /gif /antibots\\\\n👑 /warn /unwarn /mute /unmute /kick /ban /unban /purge /pin /unpin /lock /unlock /admins /slowmode\\\\n💬 /rules /setrules /add_reply /replies /add_word /words /autoreply /welcome\\\\n📊 /top /inactive /kickinactive /my /report /group\\\\n🎮 /remind /settings /ping\\\\n\\\\n👑 {DEV_CHANNEL}')",h:'CommandHandler("mk",mk)'},
+    start:{n:"أمر البدء /start",c:"fun",fn:"async def start(u,c):\n    await u.message.reply_text(f'👋 أهلاً بك!\\\\n/mk للأوامر\\\\n\\\\n👑 {DEV_CHANNEL}')",h:'CommandHandler("start",start)'},
+    ping:{n:"فحص سرعة البوت",c:"fun",fn:"async def ping(u,c):\n    s=time.time();m=await u.message.reply_text('🏓');await m.edit_text(f'🏓 {round((time.time()-s)*1000)}ms')",h:'CommandHandler("ping",ping)'},
+    say:{n:"تكرار الكلام",c:"fun",fn:"async def say(u,c):\n    if not c.args:return\n    await u.message.delete()\n    await c.bot.send_message(u.effective_chat.id,' '.join(c.args))",h:'CommandHandler("say",say)'},
+    coin:{n:"عملة معدنية",c:"fun",fn:"async def coin(u,c):\n    import random\n    await u.message.reply_text(random.choice(['🪙 ملك','🪙 كتابة']))",h:'CommandHandler("coin",coin)'},
+    id_cmd:{n:"معرف الشات",c:"fun",fn:"async def id_cmd(u,c):\n    await u.message.reply_text(f'🆔 {u.effective_chat.id}')",h:'CommandHandler("id",id_cmd)'},
+};
+
+const cats={pro:"🛡️ أنظمة الحماية",admin:"👑 أوامر الإدارة",social:"💬 الترحيب والتفاعل",stats:"📊 الإحصائيات والتحكم",fun:"🎮 أدوات وأوامر عامة"};
+
+function build(){
+    let h='';
+    for(let[c,n]of Object.entries(cats)){
+        let fs=Object.entries(F).filter(([_,f])=>f.c===c);
+        h+=`<div class="ch" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'':'none'">${n} (${fs.length})</div><div class="ci">`;
+        fs.forEach(([k,f])=>h+=`<div class="fo"><input type="checkbox" id="f_${k}" onchange="up()"><label for="f_${k}">${f.n}</label></div>`);
+        h+='</div>';
+    }
+    document.getElementById('fc').innerHTML=h;
+}
+
+function filterF(){
+    let q=document.getElementById('searchBox').value.toLowerCase();
+    document.querySelectorAll('.fo').forEach(e=>e.style.display=e.querySelector('label').textContent.toLowerCase().includes(q)?'':'none');
+}
+function selAll(){document.querySelectorAll('.fo input').forEach(c=>c.checked=true);up()}
+function deselAll(){document.querySelectorAll('.fo input').forEach(c=>c.checked=false);up()}
+function up(){
+    let sel=document.querySelectorAll('.fo input:checked');
+    document.getElementById('cnt').textContent=sel.length;
+    let all=Array.from(sel).map(c=>c.id.replace('f_',''));
+    document.getElementById('cntPro').textContent=all.filter(k=>F[k].c==='pro').length;
+    document.getElementById('cntAdm').textContent=all.filter(k=>F[k].c==='admin').length;
+    document.getElementById('cntSoc').textContent=all.filter(k=>F[k].c==='social').length;
+    document.getElementById('cntSta').textContent=all.filter(k=>F[k].c==='stats').length;
+    document.getElementById('cntFun').textContent=all.filter(k=>F[k].c==='fun').length;
+    gen();
+}
+
+function gen(){
+    let sel=[];document.querySelectorAll('.fo input:checked').forEach(c=>sel.push(c.id.replace('f_','')));
+    let tk=document.getElementById('token').value||'YOUR_BOT_TOKEN';
+    let ow=document.getElementById('owner').value||'992002128';
+    let df=document.getElementById('dfile').value||'AHMED_HAMED_data.json';
+    let dc=document.getElementById('devch').value||'@mr_kiyan';
+    if(!sel.length){document.getElementById('pre').textContent='# 🔍 اختر الميزات المطلوبة من الأعلى...';return}
+
+    let c=`# bot_AHMED_HAMED.py | ${dc}
+# 🛠️ تم البناء بواسطة اداة احمد حامد
+# 👑 ${dc}
+
+import json,os,asyncio,re,time,random
+from datetime import datetime,timedelta
+from collections import defaultdict
+from telegram import Update,ChatPermissions
+from telegram.constants import ParseMode,ChatMemberStatus
+from telegram.ext import Application,CommandHandler,MessageHandler,ContextTypes,filters
+
+BOT_TOKEN="${tk}"
+DATA_FILE="${df}"
+OWNER_ID=${ow}
+DEV_CHANNEL="${dc}"
+
+user_msg_timestamps=defaultdict(lambda:defaultdict(list))
+user_last_msg=defaultdict(lambda:defaultdict(lambda:{"text":"","count":0}))
+
+DEFAULT_CONFIG={"anti_spam":True,"anti_links":True,"anti_duplicate":True,"anti_forward":True,"anti_media":True,"anti_stickers":True,"anti_gif":True,"anti_bots":True,"banned_words":[],"custom_replies":{},"warnings":{},"welcome_enabled":True,"welcome_text":"👋 أهلاً {user} في {group}\\n\\n📜 /rules","goodbye_text":"👋 وداعاً {user}","auto_reply_text":"💬 تم استلام رسالتك","auto_reply_cooldown":60,"auto_reply_history":{},"rules":"📜 لا توجد قوانين بعد.","members_stats":{},"scheduled_ads":{}}
+
+def load_data():
+    if os.path.exists(DATA_FILE):
+        with open(DATA_FILE,"r",encoding="utf-8")as f:return json.load(f)
+    return{}
+
+def save_data(data):
+    with open(DATA_FILE,"w",encoding="utf-8")as f:json.dump(data,f,ensure_ascii=False,indent=2)
+
+def get_group_data(chat_id):
+    data=load_data()
+    if chat_id not in data:data[chat_id]=DEFAULT_CONFIG.copy();save_data(data)
+    return data[chat_id]
+
+def update_group_data(chat_id,config):
+    data=load_data();data[chat_id]=config;save_data(data)
+
+async def is_admin(update,context,user_id=None,allow_users=False):
+    if not update.effective_chat or update.effective_chat.type=="private":return False
+    tid=user_id if user_id is not None else update.effective_user.id
+    if tid==context.bot.id:return True
+    if update.message and update.message.sender_chat:
+        try:
+            cd=await context.bot.get_chat(update.effective_chat.id)
+            if hasattr(cd,"linked_chat_id")and cd.linked_chat_id==update.message.sender_chat.id:return True
+        except:pass
+    try:
+        m=await context.bot.get_chat_member(update.effective_chat.id,tid)
+        return m.status in[ChatMemberStatus.ADMINISTRATOR,ChatMemberStatus.OWNER]
+    except:return False
+
+async def toggle(update,context,key,name):
+    if not await is_admin(update,context):return
+    cfg=get_group_data(str(update.effective_chat.id))
+    cfg[key]=not cfg.get(key,True)
+    update_group_data(str(update.effective_chat.id),cfg)
+    await update.message.reply_text(f"⚙️ {name}:{'✅ مفعل'if cfg[key]else'❌ معطل'}")
+
+async def update_stats(chat_id,user_id,name):
+    cfg=get_group_data(chat_id)
+    if user_id not in cfg["members_stats"]:cfg["members_stats"][user_id]={"name":name,"messages_count":0}
+    cfg["members_stats"][user_id]["messages_count"]+=1
+    update_group_data(chat_id,cfg)
+
+`;
+    sel.forEach(k=>{if(F[k].fn)c+=`# ${F[k].n}\n${F[k].fn}\n\n`});
+    c+=`# ==========================================
+# 🛡️ الفلتر المركزي للحماية
+# ==========================================
+async def filter_msgs(update,context):
+    if not update.message or not update.effective_chat or update.effective_chat.type=="private":return
+    if update.message.new_chat_members or update.message.left_chat_member:return
+    if update.message.pinned_message or update.message.new_chat_title:return
+    chat_id=str(update.effective_chat.id)
+    user_id=update.effective_user.id if update.effective_user else None
+    config=get_group_data(chat_id)
+    text=update.message.text or update.message.caption or""
+    now=datetime.now()
+    is_user_admin=await is_admin(update,context)if user_id else False
+    if user_id and not update.message.is_automatic_forward:await update_stats(chat_id,str(user_id),update.effective_user.full_name)
+    if is_user_admin:return
+    if update.message.is_automatic_forward:return
+    fwd=getattr(update.message,"forward_from_chat",None)
+    if fwd and fwd.type=="channel":
+        try:
+            cd=await context.bot.get_chat(update.effective_chat.id)
+            if hasattr(cd,"linked_chat_id")and cd.linked_chat_id==fwd.id:return
+        except:pass
+
+`;
+    sel.forEach(k=>{if(F[k].fl)c+=F[k].fl+'\n\n'});
+    c+=`# ==========================================
+# 🚀 نقطة التشغيل الرئيسية
+# ==========================================
+def main():
+    print(f"⚡ BY | AHMED-HAMED @MR_KIYAN ### | ${dc}")
+    app=Application.builder().token(BOT_TOKEN).build()
+
+`;
+    sel.forEach(k=>{
+        let h=F[k].h;
+        if(h.startsWith('H1:')){
+            let parts=h.split(' ');
+            parts.forEach(p=>{
+                if(p.startsWith('H1:')||p.startsWith('H2:')||p.startsWith('H3:')){
+                    let cmd=p.substring(3);
+                    c+=`    app.add_handler(${cmd})\n`;
+                }
+            });
+        } else {
+            c+=`    app.add_handler(${h})\n`;
+        }
+    });
+    c+=`\n    app.add_handler(MessageHandler(filters.ALL & ~filters.COMMAND,filter_msgs),group=1)\n    print(f"✅ البوت يعمل بنجاح | ${dc}")\n    app.run_polling(allowed_updates=Update.ALL_TYPES)\n\nif __name__=="__main__":\n    main()\n`;
+    document.getElementById('pre').textContent=c;
+}
+
+function download(){
+    gen();
+    let ct=document.getElementById('pre').textContent;
+    let b=new Blob([ct],{type:'text/plain;charset=utf-8'});
+    let a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download='bot_AHMED_HAMED.py';a.click();
+    toast('💾 تم تحميل الملف بنجاح!');
+}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
+
+// ==========================================
+// 🛡️ نظام حماية المحتوى
+// ==========================================
+document.addEventListener('contextmenu',function(e){e.preventDefault();showWarning();return false});
+document.addEventListener('keydown',function(e){
+    if((e.ctrlKey&&(e.key==='u'||e.key==='s'||e.key==='c'||e.key==='x'||e.key==='p'||e.key==='a'))||e.key==='F12'||(e.ctrlKey&&e.shiftKey&&(e.key==='I'||e.key==='J'||e.key==='C'))){
+        e.preventDefault();
+        if(e.key==='c'||e.key==='x'||e.key==='a')showWarning();
+        return false;
+    }
+});
+document.addEventListener('dragstart',function(e){e.preventDefault();return false});
+document.addEventListener('selectstart',function(e){e.preventDefault();return false});
+document.addEventListener('copy',function(e){e.preventDefault();showWarning();return false});
+document.addEventListener('cut',function(e){e.preventDefault();showWarning();return false});
+
+function showWarning(){
+    const ex=document.getElementById('protectionOverlay');
+    if(ex)ex.remove();
+    const overlay=document.createElement('div');
+    overlay.id='protectionOverlay';
+    overlay.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:999999;display:flex;justify-content:center;align-items:center;animation:fadeIn .3s ease;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)';
+    const box=document.createElement('div');
+    box.style.cssText='background:linear-gradient(145deg,#1a1a2e,#16213e);border:2px solid #ff6b6b;border-radius:20px;padding:40px 35px;max-width:500px;width:90%;text-align:center;animation:slideIn .4s cubic-bezier(.175,.885,.32,1.275);box-shadow:0 25px 60px rgba(255,107,107,.3),0 0 0 1px rgba(255,107,107,.1);position:relative;font-family:"Segoe UI",Tahoma,sans-serif';
+    box.innerHTML='<div style="font-size:70px;margin-bottom:15px;animation:shake .5s ease">🚫</div><h2 style="color:#ff6b6b;font-size:1.8em;margin:10px 0;font-weight:bold">⚠️ محتوى محمي</h2><div style="width:80px;height:3px;background:linear-gradient(90deg,#ff6b6b,#feca57,#ff6b6b);margin:15px auto;border-radius:5px"></div><p style="color:#e0e0e0;font-size:1.1em;line-height:1.8;margin:15px 0"><span style="color:#feca57">🛡️</span> عذراً، غير مسموح!</p><p style="color:#a0a0b0;font-size:.9em;line-height:1.6">هذه الأداة محمية بحقوق الملكية<br><span style="color:#48dbfb">© جميع الحقوق محفوظة - أحمد حامد</span></p><button onclick="document.getElementById(\'protectionOverlay\').remove()" style="margin-top:20px;padding:12px 35px;background:linear-gradient(45deg,#ff6b6b,#ee5a24);color:#fff;border:none;border-radius:30px;cursor:pointer;font-size:1em;font-weight:bold;transition:all .3s;letter-spacing:1px" onmouseover="this.style.transform=\'scale(1.05)\';this.style.boxShadow=\'0 10px 25px rgba(255,107,107,.5)\'" onmouseout="this.style.transform=\'scale(1)\';this.style.boxShadow=\'none\'">✅ حسناً، فهمت</button>';
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click',function(e){if(e.target===overlay)overlay.remove()});
+    setTimeout(()=>{
+        const ov=document.getElementById('protectionOverlay');
+        if(ov){ov.style.opacity='0';ov.style.transition='opacity .5s ease';setTimeout(()=>{if(ov)ov.remove()},500)}
+    },5000);
+}
+
+const protStyle=document.createElement('style');
+protStyle.textContent='@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes slideIn{from{opacity:0;transform:translateY(-60px)scale(.9)}to{opacity:1;transform:translateY(0)scale(1)}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-15px)}40%{transform:translateX(15px)}60%{transform:translateX(-10px)}80%{transform:translateX(10px)}}';
+document.head.appendChild(protStyle);
+
+build();up();
+console.log('🛡️ BY | AHMED-HAMED @MR_KIYAN');
+</script>
+</body>
+</html>
